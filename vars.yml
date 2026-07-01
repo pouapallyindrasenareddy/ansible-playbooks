@@ -1,0 +1,13 @@
+---
+- name: My test playbook
+  hosts: all
+  become: yes
+
+  vars:
+    user: sunny
+
+  tasks:
+    - name: Creating a user
+      user:
+        name: "{{ user }}"
+        state: present

@@ -1,0 +1,10 @@
+---
+- name: my test playbook
+  hosts: all
+  become: true
+  tasks:
+    - name: creating a file
+      file:
+        path: /home/ansadmin/indra.txt
+        state: touch
+

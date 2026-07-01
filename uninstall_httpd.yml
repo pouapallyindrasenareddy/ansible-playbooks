@@ -1,0 +1,14 @@
+---
+ - name: my test palybook
+   hosts: all
+   become: true
+   tasks:
+     - name: uninstall httpd package
+       service:
+         name: httpd
+         state: stopped
+
+     - name: uninstall httpd package
+       yum:
+         name: httpd
+         state: absent

@@ -1,0 +1,9 @@
+---
+- name: my test playbook
+  hosts: all
+  become:
+  tasks:
+    - name: deleting a directory
+      file:
+        path: /home/ansadmin/dir
+        state: absent

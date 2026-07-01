@@ -1,0 +1,37 @@
+---
+- name: Install and start Apache on RedHat and Debian systems
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install Apache on RedHat family
+      yum:
+        name: httpd
+        state: present
+      when: ansible_os_family == "RedHat"
+
+    - name: Install Apache on Debian family
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Start and enable httpd on RedHat
+      systemd:
+        name: httpd
+        state: started
+        enabled: yes
+      when: ansible_os_family == "RedHat"
+
+    - name: Start and enable apache2 on Debian
+      systemd:
+        name: apache2
+        state: started
+        enabled: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Copy index file
+      copy:
+        src: /home/ansadmin/index.html
+        dest: /var/www/html/
